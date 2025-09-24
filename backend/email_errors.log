@@ -1,0 +1,1 @@
+[2025-07-13 01:39:39] Erreur envoi email à haddadisaad41@gmail.com: mail(): Failed to connect to mailserver at &quot;localhost&quot; port 25, verify your &quot;SMTP&quot; and &quot;smtp_port&quot; setting in php.ini or use ini_set()

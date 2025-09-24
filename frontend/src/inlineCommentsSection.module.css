@@ -1,0 +1,343 @@
+/* Modern, vibrant, and minimalist CSS for InlineCommentsSection */
+
+.inlineCommentsSection {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 400px;
+  height: 100vh;
+  background: #ffffff;
+  backdrop-filter: blur(20px);
+  border-left: 1px solid #e5e7eb;
+  display: flex;
+  flex-direction: column;
+  z-index: 1000;
+  transform: translateX(0);
+  transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+  box-shadow: -10px 0 40px rgba(0, 0, 0, 0.1);
+}
+
+.inlineCommentsSection::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.02);
+  pointer-events: none;
+}
+
+.inlineCommentsHeader {
+  padding: 24px 20px;
+  border-bottom: 1px solid #e5e7eb;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #f9fafb;
+  backdrop-filter: blur(10px);
+}
+
+.inlineCommentsHeader h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  color: #1f2937;
+  text-shadow: none;
+  flex: 1;
+  text-align: right;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+}
+
+.inlineCommentsCloseButton {
+  
+  background: linear-gradient(135deg, #ff6b6b 0%, #d90429 100%);
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 12px rgba(217, 4, 41, 0.3);
+}
+
+
+.inlineCommentsCloseButton:hover {
+  transform: rotate(90deg) scale(1.1);
+  box-shadow: 0 6px 16px rgba(217, 4, 41, 0.4);
+}
+
+.inlineCommentsCloseButton:active {
+  transform: scale(0.95);
+}
+
+.commentInputArea {
+  padding: 20px;
+  border-bottom: 1px solid #e5e7eb;
+  background: #f9fafb;
+}
+
+.commentTextarea {
+  width: 100%;
+  padding: 16px;
+  border: 2px solid #d1d5db;
+  border-radius: 16px;
+  background: #ffffff;
+  backdrop-filter: none;
+  color: #1f2937;
+  font-size: 14px;
+  line-height: 1.5;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+  margin-bottom: 12px;
+  box-sizing: border-box;
+}
+
+.commentTextarea::placeholder {
+  color: #9ca3af;
+  font-weight: 400;
+}
+
+.commentTextarea:focus {
+  outline: none;
+  border-color: #3b82f6 !important;
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+  background: #ffffff;
+}
+
+.submitCommentButton {
+  background: #3b82f6;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 12px;
+  color: #1f2937;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+  box-shadow: 0 4px 20px rgba(59, 130, 246, 0.2);
+  margin-left: auto;
+  direction: rtl;
+}
+
+.submitCommentButton:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(59, 130, 246, 0.3);
+  background: #2563eb;
+}
+
+.submitCommentButton:active {
+  transform: translateY(0);
+}
+
+.submitCommentButton:disabled {
+  background: #f3f4f6 !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+.commentsListArea {
+  flex: 1;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.commentsScrollContainer {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0 20px 20px 20px;
+  scrollbar-width: thin;
+  scrollbar-color: #d1d5db transparent;
+}
+
+.commentsScrollContainer::-webkit-scrollbar {
+  width: 6px;
+}
+
+.commentsScrollContainer::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.commentsScrollContainer::-webkit-scrollbar-thumb {
+  background: #d1d5db;
+  border-radius: 3px;
+}
+
+.commentsScrollContainer::-webkit-scrollbar-thumb:hover {
+  background: #9ca3af;
+}
+
+.commentItem {
+  background: #ffffff;
+  backdrop-filter: none;
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+  padding: 16px;
+  margin-bottom: 12px;
+  transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+  animation: slideIn 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.commentItem:hover {
+  background: #f9fafb;
+  border-color: #d1d5db;
+  transform: translateX(-2px);
+}
+
+.commentMeta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+  gap: 12px;
+}
+
+.username {
+  font-weight: 600;
+  color: #3b82f6;
+  font-size: 14px;
+  text-shadow: none;
+}
+
+.date {
+  font-size: 12px;
+  color: #6b7280;
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+.commentText {
+  color: #1f2937;
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 0;
+  text-align: right;
+  word-wrap: break-word;
+  text-shadow: none;
+}
+
+.loadingState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  text-align: center;
+}
+
+.loadingSpinner {
+  width: 32px;
+  height: 32px;
+  border: 3px solid #e5e7eb;
+  border-top: 3px solid #3b82f6;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 16px;
+}
+
+.loadingState p {
+  color: #6b7280;
+  font-size: 14px;
+  margin: 0;
+}
+
+.emptyState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  text-align: center;
+}
+
+.emptyState .icon {
+  font-size: 48px;
+  margin-bottom: 16px;
+  opacity: 0.6;
+  animation: float 3s ease-in-out infinite;
+}
+
+.emptyState p {
+  color: #6b7280;
+  font-size: 16px;
+  margin: 0;
+  font-weight: 500;
+}
+
+/* Animations */
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .inlineCommentsSection {
+    width: 100vw;
+    right: 0;
+  }
+  
+  .inlineCommentsHeader h3 {
+    font-size: 16px;
+  }
+  
+  .commentInputArea {
+    padding: 16px;
+  }
+  
+  .commentsScrollContainer {
+    padding: 0 16px 16px 16px;
+  }
+}
+
+/* Focus and accessibility improvements */
+.commentTextarea:focus-visible,
+.submitCommentButton:focus-visible,
+.inlineCommentsCloseButton:focus-visible {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+}
+
+/* Smooth scrolling */
+.commentsScrollContainer {
+  scroll-behavior: smooth;
+}
+
+/* Enhanced hover states */
+.commentItem:hover .username {
+  color: #2563eb;
+}
+
+.commentItem:hover .commentText {
+  color: #ffffff;
+}

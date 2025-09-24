@@ -1,0 +1,784 @@
+/* Ajout de la police Amiri pour l'arabe */
+@import url("https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap");
+
+/* Styles pour le composant de connexion */
+/* Renamed keyframes for uniqueness */
+@keyframes loginIslamicPattern {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes loginRotate {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes loginBorderRotate {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes loginTwinkle {
+  0%,
+  100% {
+    opacity: 0.5;
+    transform: translateY(-50%) scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(-50%) scale(1.2);
+  }
+}
+
+@keyframes loginFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes loginGentlePulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  50% {
+    transform: scale(1.05);
+    opacity: 1;
+  }
+}
+
+@keyframes loginGentleFloat {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.loginContainer {
+  min-height: 100vh;
+  /* Updated background gradient to use green and gold colors from logo */
+  background: linear-gradient(135deg, #f0f8f0 0%, #e8f5e8 50%, #d4a373 100%);
+  /* Updated radial gradients to use green tones instead of blue */
+  background-image: radial-gradient(circle at 25% 25%, rgba(13, 95, 13, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 75% 75%, rgba(212, 163, 115, 0.1) 0%, transparent 50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  font-family: "Amiri", "Times New Roman", serif;
+  position: relative;
+  overflow: hidden;
+}
+
+.loginContainer::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  /* Updated star pattern color to match green theme */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 10 L60 40 L90 40 L70 60 L80 90 L50 70 L20 90 L30 60 L10 40 L40 40 Z' fill='%23e8f5e8' opacity='0.03'/%3E%3C/svg%3E");
+  background-size: 200px 200px;
+  animation: loginIslamicPattern 20s linear infinite;
+}
+
+.contentWrapper {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 20px;
+  /* Updated shadow to use green tones */
+  box-shadow: 0 20px 40px rgba(13, 95, 13, 0.1);
+  padding: 40px;
+  max-width: 450px;
+  width: 100%;
+  backdrop-filter: blur(10px);
+  /* Updated border to use green color from logo */
+  border: 2px solid rgba(13, 95, 13, 0.2);
+  position: relative;
+  overflow: hidden;
+}
+
+.contentWrapper::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  /* Updated conic gradient to use green tones */
+  background: repeating-conic-gradient(
+    from 0deg at 50% 50%,
+    transparent 0deg,
+    rgba(13, 95, 13, 0.05) 45deg,
+    transparent 90deg
+  );
+  animation: loginRotate 30s linear infinite;
+  z-index: -1;
+}
+
+.headerSection {
+  text-align: center;
+  margin-bottom: 30px;
+  position: relative;
+}
+
+.headerSection::before {
+  content: "﷽";
+  position: absolute;
+  top: -20px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 24px;
+  /* Updated color to dark green */
+  color: rgba(13, 95, 13, 0.3);
+  font-family: "Amiri", serif;
+}
+
+.headerSection::after {
+  content: "";
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 2px;
+  /* Updated gradient to use green and gold */
+  background: linear-gradient(90deg, transparent, #0d5f0d, transparent);
+}
+
+.logoContainer {
+  margin-bottom: 0px;
+}
+
+.logo {
+  width: 120px;
+  height: 120px;
+  object-fit: contain;
+  position: relative;
+  margin-top: 20px;
+}
+
+.headerSectionH1 {
+  /* Updated color to dark green */
+  color: #0d5f0d;
+  font-size: 24px;
+  font-weight: bold;
+  margin: 25px 0 10px 0;
+  /* Updated text shadow to use green */
+  text-shadow: 0 2px 4px rgba(13, 95, 13, 0.1);
+  font-family: "Amiri", serif;
+  position: relative;
+}
+
+.headerSectionH1::before {
+  content: "✦";
+  position: absolute;
+  left: -30px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #d4a373;
+  font-size: 16px;
+  animation: loginTwinkle 2s ease-in-out infinite;
+}
+
+.headerSectionH1::after {
+  content: "✦";
+  position: absolute;
+  right: -30px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #d4a373;
+  font-size: 16px;
+  animation: loginTwinkle 2s ease-in-out infinite reverse;
+}
+
+.headerSectionH2 {
+  color: #d4a373;
+  font-size: 18px;
+  font-weight: 500;
+  margin: 10px 0 20px 0;
+  font-family: "Amiri", serif;
+  position: relative;
+}
+
+.headerSectionH2::before {
+  content: "۞";
+  position: absolute;
+  left: -25px;
+  top: 50%;
+  transform: translateY(-50%);
+  /* Updated color to green */
+  color: #0d5f0d;
+  font-size: 14px;
+}
+
+.headerSectionH2::after {
+  content: "۞";
+  position: absolute;
+  right: -25px;
+  top: 50%;
+  transform: translateY(-50%);
+  /* Updated color to green */
+  color: #0d5f0d;
+  font-size: 14px;
+}
+
+.headerDecoration {
+  width: 100px;
+  height: 20px;
+  margin: 0 auto;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.headerDecoration::before {
+  content: "";
+  width: 30px;
+  height: 3px;
+  /* Updated gradient to use green and gold */
+  background: linear-gradient(90deg, #0d5f0d, #d4a373);
+  border-radius: 2px;
+  position: absolute;
+  left: 0;
+}
+
+.headerDecoration::after {
+  content: "";
+  width: 30px;
+  height: 3px;
+  /* Updated gradient to use gold and green */
+  background: linear-gradient(90deg, #d4a373, #0d5f0d);
+  border-radius: 2px;
+  position: absolute;
+  right: 0;
+}
+
+.headerDecoration {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 20'%3E%3Cpath d='M20 2 L25 8 L32 8 L27 13 L29 20 L20 16 L11 20 L13 13 L8 8 L15 8 Z' fill='%23d4a373'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+}
+
+.formSection {
+  margin-top: 30px;
+}
+
+.modeContainer {
+  animation: loginFadeIn 0.5s ease-in-out;
+}
+
+/* Bouton Google */
+.googleBtn {
+  width: 100%;
+  padding: 15px;
+  /* Updated border to use green */
+  border: 2px solid #0d5f0d;
+  border-radius: 12px;
+  /* Updated background gradient to use light green tones */
+  background: linear-gradient(135deg, #f0f8f0, #e8f5e8);
+  /* Updated text color to dark green */
+  color: #0d5f0d;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 20px;
+  font-family: "Amiri", serif;
+  position: relative;
+  overflow: hidden;
+}
+
+.googleBtn::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  /* Updated gradient to use green tones */
+  background: linear-gradient(90deg, transparent, rgba(13, 95, 13, 0.1), transparent);
+  transition: left 0.5s ease;
+}
+
+.googleBtn:hover::before {
+  left: 100%;
+}
+
+.googleBtn:hover {
+  /* Updated hover gradient to use green and gold */
+  background: linear-gradient(135deg, #e8f5e8, #d4a373);
+  transform: translateY(-2px);
+  /* Updated shadow to use green tones */
+  box-shadow: 0 8px 20px rgba(13, 95, 13, 0.2);
+}
+
+.googleIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Bouton Sheikh temporaire */
+.sheikhBtn {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  /* Updated gradient to use green and dark green */
+  background: linear-gradient(135deg, #d4a373, #0d5f0d);
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-bottom: 20px;
+}
+
+.sheikhBtn:hover {
+  /* Updated hover gradient to reverse green and gold */
+  background: linear-gradient(135deg, #0d5f0d, #d4a373);
+  transform: translateY(-1px);
+  /* Updated shadow to use green tones */
+  box-shadow: 0 6px 15px rgba(13, 95, 13, 0.3);
+}
+
+/* Diviseur */
+.divider {
+  position: relative;
+  text-align: center;
+  margin: 25px 0;
+}
+
+.divider::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 1px;
+  /* Updated gradient to use green tones */
+  background: linear-gradient(90deg, transparent, #0d5f0d, transparent);
+}
+
+.divider::after {
+  content: "◆";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  /* Updated color to green */
+  color: #0d5f0d;
+  font-size: 12px;
+  background: rgba(255, 255, 255, 0.95);
+  padding: 0 10px;
+}
+
+.divider span {
+  background: rgba(255, 255, 255, 0.95);
+  padding: 0 20px;
+  /* Updated text color to dark green */
+  color: #0d5f0d;
+  font-size: 14px;
+  font-weight: 500;
+  font-family: "Amiri", serif;
+  position: relative;
+  z-index: 1;
+}
+
+/* Boutons de mode */
+.modeButtons {
+  display: flex;
+  gap: 12px;
+  flex-direction: column;
+}
+
+.loginSecondaryBtn {
+  width: 100%;
+  padding: 12px;
+  /* Updated border to use green */
+  border: 2px solid #0d5f0d;
+  border-radius: 10px;
+  background: transparent;
+  /* Updated text color to dark green */
+  color: #0d5f0d;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: "Amiri", serif;
+  position: relative;
+  overflow: hidden;
+}
+
+.loginSecondaryBtn::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  /* Updated gradient to use green tones */
+  background: linear-gradient(90deg, transparent, rgba(13, 95, 13, 0.1), transparent);
+  transition: left 0.5s ease;
+}
+
+.loginSecondaryBtn:hover::before {
+  left: 100%;
+}
+
+.loginSecondaryBtn:hover {
+  /* Updated hover gradient to use light green and gold */
+  background: linear-gradient(135deg, #e8f5e8, #d4a373);
+  transform: translateY(-2px);
+  /* Updated shadow to use green tones */
+  box-shadow: 0 8px 20px rgba(13, 95, 13, 0.2);
+  /* Updated hover border to use gold */
+  border: 2px solid #d4a373;
+}
+
+/* Formulaires */
+.formContainer {
+  margin-top: 20px;
+}
+
+.modeContainerH3 {
+  /* Updated color to dark green */
+  color: #0d5f0d;
+  font-size: 20px;
+  font-weight: bold;
+  text-align: center;
+  margin-bottom: 25px;
+  font-family: "Amiri", serif;
+  position: relative;
+}
+
+.modeContainerH3::before {
+  content: "⁂";
+  position: absolute;
+  left: 50%;
+  top: -15px;
+  transform: translateX(-50%);
+  color: #d4a373;
+  font-size: 16px;
+}
+
+.inputGroup {
+  position: relative;
+  margin-bottom: 20px;
+}
+
+.inputField {
+  width: 100%;
+  padding: 15px;
+  /* Updated border to use light green */
+  border: 2px solid #e8f5e8;
+  border-radius: 10px;
+  /* Updated background to use light green tones */
+  background: rgba(240, 248, 240, 0.5);
+  /* Updated text color to dark green */
+  color: #0d5f0d;
+  font-size: 16px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  text-align: right;
+  direction: rtl;
+  font-family: "Amiri", serif;
+  position: relative;
+}
+
+.inputField:focus {
+  outline: none;
+  /* Updated focus border to green */
+  border-color: #0d5f0d;
+  /* Updated focus background to light green */
+  background: rgba(240, 248, 240, 0.8);
+  /* Updated focus shadow to use green tones */
+  box-shadow: 0 0 10px rgba(13, 95, 13, 0.2), 0 0 20px rgba(13, 95, 13, 0.1);
+}
+
+.inputField::placeholder {
+  color: #d4a373;
+  opacity: 0.8;
+  font-family: "Amiri", serif;
+}
+
+.inputDecoration {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  /* Updated gradient to use green and gold */
+  background: linear-gradient(90deg, #0d5f0d, #d4a373, #0d5f0d);
+  border-radius: 1px;
+  transform: scaleX(0);
+  transition: transform 0.3s ease;
+}
+
+.inputDecoration::before {
+  content: "";
+  position: absolute;
+  top: -2px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 6px;
+  height: 6px;
+  /* Updated background to green */
+  background: #0d5f0d;
+  border-radius: 50%;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.inputField:focus + .inputDecoration {
+  transform: scaleX(1);
+}
+
+.inputField:focus + .inputDecoration::before {
+  opacity: 1;
+}
+
+/* Boutons de formulaire */
+.formButtons {
+  display: flex;
+  gap: 12px;
+  margin-top: 25px;
+}
+
+.primaryBtn {
+  flex: 2;
+  padding: 15px;
+  border: none;
+  border-radius: 10px;
+  /* Updated gradient to use green and gold */
+  background: linear-gradient(135deg, #0d5f0d, #d4a373);
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: "Amiri", serif;
+  position: relative;
+  overflow: hidden;
+}
+
+.primaryBtn::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: width 0.3s ease, height 0.3s ease;
+}
+
+.primaryBtn:hover::before {
+  width: 300px;
+  height: 300px;
+}
+
+.primaryBtn:hover {
+  /* Updated hover gradient to reverse gold and green */
+  background: linear-gradient(135deg, #d4a373, #0d5f0d);
+  transform: translateY(-2px);
+  /* Updated shadow to use green tones */
+  box-shadow: 0 8px 20px rgba(13, 95, 13, 0.3);
+}
+
+.backBtn {
+  flex: 1;
+  padding: 15px;
+  /* Updated border to use dark green */
+  border: 2px solid #0d5f0d;
+  border-radius: 10px;
+  background: transparent;
+  /* Updated text color to dark green */
+  color: #0d5f0d;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: "Amiri", serif;
+}
+
+.backBtn:hover {
+  /* Updated hover background to dark green */
+  background: #0d5f0d;
+  color: white;
+  transform: translateY(-1px);
+  /* Updated shadow to use green tones */
+  box-shadow: 0 4px 12px rgba(13, 95, 13, 0.3);
+}
+
+/* Section d'attente - Styles améliorés */
+.loginPendingSection {
+  text-align: center;
+  padding: 40px 20px;
+  animation: loginFadeIn 0.8s ease-in-out;
+}
+
+.pendingIcon {
+  font-size: 60px;
+  margin-bottom: 20px;
+  animation: loginGentlePulse 2s ease-in-out infinite;
+  display: inline-block;
+}
+
+.loginPendingSectionH2 {
+  /* Updated color to dark green */
+  color: #0d5f0d;
+  font-size: 24px;
+  font-weight: bold;
+  margin-bottom: 15px;
+  font-family: "Amiri", serif;
+}
+
+.loginPendingSectionP {
+  /* Updated color to dark green */
+  color: #0d5f0d;
+  font-size: 16px;
+  line-height: 1.6;
+  margin-bottom: 12px;
+  font-family: "Amiri", serif;
+  font-weight: 400;
+}
+
+.loginPendingSectionP:first-of-type {
+  font-size: 17px;
+  color: #d4a373;
+  font-weight: 500;
+  margin-bottom: 15px;
+}
+
+.loginPendingSectionP:last-of-type {
+  font-size: 14px;
+  color: #d4a373;
+  opacity: 0.8;
+  margin-bottom: 25px;
+}
+
+/* Bouton de retour dans la section d'attente */
+.loginPendingSection .loginSecondaryBtn {
+  margin-top: 20px;
+  padding: 15px 30px;
+  font-size: 16px;
+  font-weight: 600;
+  /* Updated border to use green */
+  border: 2px solid #0d5f0d;
+  /* Updated text color to dark green */
+  color: #0d5f0d;
+  /* Updated background gradient to use light green tones */
+  background: linear-gradient(135deg, rgba(240, 248, 240, 0.8), rgba(232, 245, 232, 0.8));
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.loginPendingSection .loginSecondaryBtn::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  /* Updated gradient to use green tones */
+  background: linear-gradient(90deg, transparent, rgba(13, 95, 13, 0.1), transparent);
+  transition: left 0.5s ease;
+}
+
+.loginPendingSection .loginSecondaryBtn:hover::before {
+  left: 100%;
+}
+
+.loginPendingSection .loginSecondaryBtn:hover {
+  /* Updated hover gradient to use green and gold */
+  background: linear-gradient(135deg, #0d5f0d, #d4a373);
+  color: white;
+  /* Updated hover border to gold */
+  border-color: #d4a373;
+  transform: translateY(-2px);
+  /* Updated shadow to use green tones */
+  box-shadow: 0 8px 20px rgba(13, 95, 13, 0.3);
+}
+
+/* Animations supplémentaires pour la section d'attente */
+.loginPendingSection {
+  animation: loginFadeIn 0.8s ease-in-out, loginGentleFloat 6s ease-in-out infinite 2s;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .contentWrapper {
+    padding: 30px 20px;
+    margin: 10px;
+  }
+
+  .headerSectionH1 {
+    font-size: 20px;
+  }
+
+  .headerSectionH2 {
+    font-size: 16px;
+  }
+
+  .logo {
+    width: 80px;
+    height: 80px;
+    /* Reduced mobile logo size for minimal design */
+  }
+
+  .formButtons {
+    flex-direction: column;
+  }
+
+  .primaryBtn,
+  .backBtn {
+    flex: 1;
+  }
+
+  .loginPendingSection {
+    padding: 40px 15px;
+  }
+
+  .loginPendingSectionH2 {
+    font-size: 24px;
+  }
+
+  .loginPendingSectionH2::before,
+  .loginPendingSectionH2::after {
+    display: none;
+  }
+
+  .pendingIcon {
+    font-size: 60px;
+  }
+}
